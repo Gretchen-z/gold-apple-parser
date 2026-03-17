@@ -1,0 +1,33 @@
+spring:
+  jpa:
+    show-sql: true
+    defer-datasource-initialization: false
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: username
+    password: password
+    database-platform: org:hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2
+  liquibase:
+    enabled: true
+    change-log: db/changelog/db-changelog-master.yaml
+logging:
+  file:
+    name: application.log
+  level:
+    org.hibernate.sql: TRACE
+    org.springframework.orm.jpa: DEBUG
+    org.springframework.transaction: DEBUG
+goldapple:
+  service:
+    uri: https://goldapple.ru/
